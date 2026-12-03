@@ -1,0 +1,53 @@
+{
+ "manifest_files": [
+  "SHA.txt",
+  "fab.html",
+  "index.html",
+  "physics-work.html",
+  "physics.html"
+ ],
+ "manifest_bundle_sha256": "fa235630ab7844520166f3d4d4c861a1130d078dea959ae88809cf5621d89d26",
+ "manifest_mismatch": [],
+ "root": {
+  "url": "https://concept-physics-ai.github.io/cont-open-review/",
+  "has_sha12": true,
+  "has_연결필요": true,
+  "has_서버미연결": true,
+  "title": "ConT 화면 검토"
+ },
+ "studio": {
+  "url": "https://concept-physics-ai.github.io/cont-open-review/88de760/index.html",
+  "has_sha12": true,
+  "has_연결필요": false,
+  "has_서버미연결": false,
+  "title": "ConT · 볼트 조인트"
+ },
+ "physics": {
+  "url": "https://concept-physics-ai.github.io/cont-open-review/88de760/physics.html",
+  "has_sha12": true,
+  "has_연결필요": true,
+  "has_서버미연결": false,
+  "title": "ConT Physics"
+ },
+ "fab": {
+  "url": "https://concept-physics-ai.github.io/cont-open-review/88de760/fab.html",
+  "has_sha12": true,
+  "has_연결필요": false,
+  "has_서버미연결": false,
+  "title": "ConT FAB · 고르기"
+ },
+ "work": {
+  "url": "https://concept-physics-ai.github.io/cont-open-review/88de760/physics-work.html",
+  "has_sha12": true,
+  "has_연결필요": true,
+  "has_서버미연결": true,
+  "title": "ConT Physics"
+ },
+ "fab_links": [
+  "fab.html",
+  "index.html",
+  "physics.html"
+ ],
+ "after_menu_click_url": "https://concept-physics-ai.github.io/cont-open-review/88de760/physics.html",
+ "errors": []
+}
