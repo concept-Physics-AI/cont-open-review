@@ -3,6 +3,7 @@ name: review-site
 on:
   push:
     branches: [main]
+    paths: ["reviews.yaml", "tools/**"]
   workflow_dispatch:
 permissions:
   contents: read

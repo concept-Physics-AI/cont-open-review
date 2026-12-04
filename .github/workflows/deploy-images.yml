@@ -1,0 +1,49 @@
+name: deploy-verified-images
+on:
+  workflow_dispatch:
+    inputs:
+      archive_sha256:
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Fetch and verify reviewed site archive
+        env:
+          EXPECTED_SHA256: ${{ inputs.archive_sha256 }}
+        run: |
+          python - <<'PY'
+          import hashlib, os, urllib.request, zipfile, io, pathlib
+          u='https://github.com/concept-Physics-AI/cont-open-review/releases/download/images-20261204/ConT_Public_Images_Review_20261204.zip'
+          b=urllib.request.urlopen(u,timeout=120).read()
+          assert hashlib.sha256(b).hexdigest()==os.environ['EXPECTED_SHA256']
+          z=zipfile.ZipFile(io.BytesIO(b));assert z.testzip() is None
+          for n in z.namelist():
+              p=pathlib.PurePosixPath(n);assert not p.is_absolute() and '..' not in p.parts
+          z.extractall('site')
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy verified bundle
+        id: deployment
+        uses: actions/deploy-pages@v4
