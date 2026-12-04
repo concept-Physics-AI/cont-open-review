@@ -20,6 +20,23 @@ jobs:
           python-version: "3.13"
       - run: pip install pyyaml
       - run: python tools/build_all.py
+      - name: Preserve verified image review
+        run: |
+          python - <<'PY'
+          import urllib.request, hashlib, zipfile, io, pathlib
+          b=urllib.request.urlopen('https://github.com/concept-Physics-AI/cont-open-review/releases/download/images-20261204/ConT_Public_Images_Review_20261204.zip',timeout=120).read()
+          assert hashlib.sha256(b).hexdigest()=='5854b448b0ec33927313bc7124790d32658554ab14e11b71b5971bef58fc6521'
+          z=zipfile.ZipFile(io.BytesIO(b))
+          for n in z.namelist():
+              q=pathlib.PurePosixPath(n)
+              if not n.startswith('e432e60/') or '..' in q.parts or q.is_absolute(): continue
+              target=pathlib.Path('site')/n
+              target.parent.mkdir(parents=True,exist_ok=True)
+              target.write_bytes(z.read(n))
+          p=pathlib.Path('site/index.html');s=p.read_text(encoding='utf-8')
+          if 'e432e60/fab.html' not in s:
+              p.write_text(s+'<section><h2>이미지 복구 검토본 e432e60</h2><p><a href="e432e60/index.html">Studio</a> · <a href="e432e60/physics.html">Physics</a> · <a href="e432e60/fab.html">FAB</a> · <a href="e432e60/assets.html">이미지 50종</a></p><p>정적 검토본 · 실행 서버와 별개</p></section>',encoding='utf-8')
+          PY
       - name: 산출물 요약
         run: |
           {
